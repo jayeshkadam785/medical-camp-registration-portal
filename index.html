@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Camp Registration Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ledger">
+
+  <!-- FOLDER TABS NAV -->
+  <header class="folder">
+    <div class="folder-title">
+      <span class="cross">✚</span>
+      <div>
+        <p class="eyebrow">Community Health Register</p>
+        <h1 class="wordmark">Medical Camp Portal</h1>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-target="home">Home</button>
+      <button class="tab" data-target="camps">Camp Ledger</button>
+      <button class="tab" data-target="register">Register</button>
+      <button class="tab" data-target="contact">Contact</button>
+      <a class="tab tab-admin" href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <!-- HOME : REGISTRY CARD HERO -->
+  <section id="home" class="page active">
+    <div class="record-card hero-card">
+      <div class="stamp-corner">EST. 2026</div>
+      <p class="serial">FILE NO. MCP–0001</p>
+      <h2 class="display">Free healthcare,<br>within walking distance.</h2>
+      <p class="lede">We keep a running ledger of medical camps across Satara district —
+        eye checkups, diabetes screening, women's health, and general wellness —
+        so no one has to search three offices to find a free doctor's visit.</p>
+      <button class="stamp-btn" onclick="goTo('camps')">Open the Ledger →</button>
+    </div>
+
+    <div class="mini-stats">
+      <div class="stat-slip"><span class="num">04</span><span class="label">Active Camps</span></div>
+      <div class="stat-slip"><span class="num">100%</span><span class="label">Free Entry</span></div>
+      <div class="stat-slip"><span class="num">24h</span><span class="label">Confirmation</span></div>
+    </div>
+  </section>
+
+  <!-- CAMP DETAILS : LEDGER ENTRIES -->
+  <section id="camps" class="page">
+    <p class="eyebrow">Registry — updated weekly</p>
+    <h2 class="section-title">Upcoming Camps</h2>
+    <div class="camp-grid" id="campGrid"></div>
+  </section>
+
+  <!-- REGISTRATION : PERFORATED CARD -->
+  <section id="register" class="page">
+    <p class="eyebrow">Fill it out, tear along the line</p>
+    <h2 class="section-title">Registration Card</h2>
+
+    <form id="regForm" class="reg-card">
+      <div class="reg-card-head">
+        <span class="serial">CARD NO. <span id="cardSerial">—</span></span>
+        <span class="cross small">✚</span>
+      </div>
+
+      <label>Full Name
+        <input type="text" id="name" required placeholder="As per ID proof">
+      </label>
+      <div class="row-2">
+        <label>Age
+          <input type="number" id="age" required min="1" max="120" placeholder="Years">
+        </label>
+        <label>Contact Number
+          <input type="tel" id="contact" required pattern="[0-9]{10}" placeholder="10-digit mobile">
+        </label>
+      </div>
+      <label>Select Camp
+        <select id="campSelect" required></select>
+      </label>
+
+      <div id="formError" class="form-error"></div>
+      <div class="perforation"></div>
+      <button type="submit" class="stamp-btn full">Submit for Approval</button>
+    </form>
+
+    <div id="confirmation" class="confirmation hidden">
+      <span class="stamp-mark">CONFIRMED</span>
+      <p>Your slot is booked. Carry this reference at the camp entry desk.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT : DIRECTORY CARD -->
+  <section id="contact" class="page">
+    <p class="eyebrow">Front desk</p>
+    <h2 class="section-title">Contact the Registrar</h2>
+    <div class="record-card contact-card">
+      <ul class="directory">
+        <li><span>Email</span><a href="mailto:info@sysslan.com">info@sysslan.com</a></li>
+        <li><span>Web</span><a href="https://www.sysslan.com" target="_blank" rel="noopener">www.sysslan.com</a></li>
+        <li><span>LinkedIn</span><a href="#">@sysslan-it-solutions</a></li>
+        <li><span>Instagram</span><a href="#">@sysslan-it-solutions</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Medical Camp Registration Portal · Sysslan IT Solutions Internship Cohort</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
