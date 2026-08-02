@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Medical Camp Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ledger">
+<header class="folder">
+  <div class="folder-title">
+    <span class="cross">✚</span>
+    <div>
+      <p class="eyebrow">Community Health Register</p>
+      <h1 class="wordmark">Admin — Registry</h1>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a class="tab tab-admin" href="index.html">← Back to Site</a>
+  </nav>
+</header>
+
+<div class="admin-wrap">
+  <p class="eyebrow">All submitted cards</p>
+  <h2 class="section-title">Registered Participants</h2>
+  <div id="tableWrap"></div>
+  <button class="clear-btn" id="clearBtn">Clear All Data</button>
+</div>
+</div>
+
+<script>
+function getRegistrations() {
+  try {
+    return JSON.parse(localStorage.getItem("campRegistrations")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function render() {
+  const data = getRegistrations();
+  const wrap = document.getElementById("tableWrap");
+
+  if (data.length === 0) {
+    wrap.innerHTML = `<div class="empty-state">No registrations yet. Once users register on the site, they'll appear here.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Age</th><th>Contact</th><th>Camp</th><th>Camp Date</th><th>Registered On</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${r.name}</td>
+            <td>${r.age}</td>
+            <td>${r.contact}</td>
+            <td>${r.campName}</td>
+            <td>${formatDate(r.campDate)}</td>
+            <td>${formatDate(r.registeredAt)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (confirm("Clear all registration data? This cannot be undone.")) {
+    localStorage.removeItem("campRegistrations");
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
